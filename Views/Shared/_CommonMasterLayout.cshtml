@@ -9,6 +9,9 @@
 
 @inject IHttpContextAccessor httpContextAccessor
 
+@* Initialize shared template values before rendering the head. *@
+@await Html.PartialAsync("Sections/_Variables")
+
 <!DOCTYPE html>
 <html lang="en" class="@(ViewData["navbarType"] is string navbarType ? navbarType : "")
 @(ViewData["menuFixed"] is string menuFixed ? menuFixed : "")
