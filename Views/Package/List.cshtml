@@ -53,7 +53,7 @@
             <td>@package.CreatedAt</td>
             <td>
               <div class="d-flex align-items-center">
-                <a href="/Package/Edit" data-bs-toggle="tooltip"
+                <a asp-controller="Package" asp-action="Edit" asp-route-id="@package.Id" data-bs-toggle="tooltip"
                    class="btn btn-sm btn-icon btn-text-secondary rounded-pill waves-effect waves-light"
                    data-bs-placement="top" title="Edit Package">
                   <i class="icon-base ri ri-edit-2-line icon-22px"></i>
