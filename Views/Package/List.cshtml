@@ -1,0 +1,75 @@
+@model List<Regen.Models.CreditPackage>
+
+@{
+  ViewData["Title"] = "Package List - Pages";
+}
+
+@section VendorStyles {
+  <link rel="stylesheet" href="~/vendor/libs/datatables-bs5/datatables.bootstrap5.css" />
+  <link rel="stylesheet" href="~/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.css" />
+  <link rel="stylesheet" href="~/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.css" />
+}
+
+@section VendorScripts {
+  <script src="~/vendor/libs/moment/moment.js"></script>
+  <script src="~/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
+}
+
+@section PageScripts {
+  <script src="~/custom/js/manage-package-list.js" asp-append-version="true"></script>
+}
+
+@* ************** Content ************** *@
+<!-- Package List Table -->
+<div class="card">
+  <div class="card-datatable table-responsive">
+    <table class="package-list-table table">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Name</th>
+          <th>Credits</th>
+          <th>Amount</th>
+          <th>Currency</th>
+          <th>Stripe Price ID</th>
+          <th>Created Date</th>
+          <th class="cell-fit">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @{
+          var number = 1;
+        }
+
+        @foreach (var package in Model)
+        {
+          <tr>
+            <td>@number</td>
+            <td>@package.Name</td>
+            <td>@package.Credits</td>
+            <td>@package.Amount</td>
+            <td>@package.Currency</td>
+            <td>@package.StripePriceId</td>
+            <td>@package.CreatedAt</td>
+            <td>
+              <div class="d-flex align-items-center">
+                <a href="/Package/Edit" data-bs-toggle="tooltip"
+                   class="btn btn-sm btn-icon btn-text-secondary rounded-pill waves-effect waves-light"
+                   data-bs-placement="top" title="Edit Package">
+                  <i class="icon-base ri ri-edit-2-line icon-22px"></i>
+                </a>
+                <a href="javascript:;" data-bs-toggle="tooltip"
+                   class="btn btn-sm btn-icon btn-text-secondary rounded-pill waves-effect waves-light delete-record"
+                   data-bs-placement="top" title="Delete Package">
+                  <i class="icon-base ri ri-delete-bin-7-line icon-22px"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          number++;
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
