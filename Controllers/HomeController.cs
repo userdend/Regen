@@ -45,6 +45,7 @@ public class HomeController(RegenContext db) : Controller
     public async Task<IActionResult> Pricing()
     {
         var packages = await db.CreditPackages
+            // .Where(p => p.Currency == "MYR")
             .Where(p => p.IsActive)
             .OrderBy(p => p.Amount)
             .ToListAsync();

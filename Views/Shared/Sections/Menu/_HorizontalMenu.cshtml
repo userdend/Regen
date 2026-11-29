@@ -165,18 +165,13 @@
         <ul class="menu-sub">
           <li class='menu-item@(currentPage.StartsWith("/Package") ? " active" : "")'>
             <a href="javascript:void(0);" class="menu-link menu-toggle">
-              <i class="menu-icon icon-base ri ri-article-line"></i>
+              <i class="menu-icon icon-base ri ri-archive-2-line"></i>
               <div data-i18n="Package">Package</div>
             </a>
             <ul class="menu-sub">
               <li class='menu-item@(currentPage == "/Package/List" ? " active" : "")'>
                 <a asp-controller="Package" asp-action="List" class="menu-link">
                   <div data-i18n="List">List</div>
-                </a>
-              </li>
-              <li class='menu-item@(currentPage == "/Package/Preview" ? " active" : "")'>
-                <a asp-controller="Package" asp-action="Preview" class="menu-link">
-                  <div data-i18n="Preview">Preview</div>
                 </a>
               </li>
               <li class='menu-item@(currentPage == "/Package/Edit" ? " active" : "")'>
@@ -1040,7 +1035,7 @@
       </li> *@
 
       <!-- Forms -->
-      @* <li
+      <li
         class='menu-item@((currentPage.StartsWith("/Forms") || currentPage.StartsWith("/FormLayouts") || currentPage.StartsWith("/FormWizard") || currentPage.StartsWith("/FormValidation")) ? " active" : "")'>
         <a href="javascript:void(0)" class="menu-link menu-toggle">
           <i class="menu-icon icon-base ri ri-pages-line"></i>
@@ -1153,7 +1148,7 @@
             </a>
           </li>
         </ul>
-      </li> *@
+      </li>
 
       <!-- Tables -->
       @* <li class='menu-item@(currentPage.StartsWith("/Tables") ? " active" : "")'>
