@@ -12,6 +12,8 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using Stripe;
+using Microsoft.AspNetCore.Mvc.Razor;
+using Regen.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -236,6 +238,13 @@ services
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
     });
+
+services.Configure<RazorViewEngineOptions>(options =>
+{
+    options.ViewLocationExpanders.Add(
+        new TemplateViewLocationExpander()
+    );
+});
 
 var app = builder.Build();
 
