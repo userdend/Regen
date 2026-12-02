@@ -5,10 +5,10 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', function () {
-  const dt_invoice_table = document.querySelector('.package-list-table');
+  const dt_package_table = document.querySelector('.package-list-table');
 
-  if (dt_invoice_table) {
-    const dt_invoice = new DataTable(dt_invoice_table, {
+  if (dt_package_table) {
+    const dt_package = new DataTable(dt_package_table, {
       displayLength: 10,
       layout: {
         topStart: {
@@ -95,68 +95,200 @@ document.addEventListener('DOMContentLoaded', function () {
       initComplete: function () {}
     });
 
+    function updatePackageRow(row, isActive) {
+      if (!row) return;
+
+      // Update row appearance
+      row.classList.toggle('table-secondary', !isActive);
+
+      // Update action button
+      const button = row.querySelector('.deactivate-record, .reactivate-record');
+
+      if (!button) return;
+
+      // Update button class
+      button.classList.toggle('deactivate-record', isActive);
+      button.classList.toggle('reactivate-record', !isActive);
+
+      // Update tooltip
+      button.setAttribute('title', isActive ? 'Deactivate Package' : 'Reactivate Package');
+
+      // Update icon
+      const icon = button.querySelector('i');
+
+      if (icon) {
+        icon.classList.toggle('ri-delete-bin-7-line', isActive);
+        icon.classList.toggle('ri-refresh-line', !isActive);
+      }
+    }
+
     function deleteRecord(event) {
-      let row = document.querySelector('.dtr-expanded');
-      if (event) {
-        row = event.target.parentElement.closest('tr');
-      }
-      if (row) {
-        dt_invoice.row(row).remove().draw();
-      }
-    }
+      const button = event.target.closest('.deactivate-record');
 
-    function bindDeleteEvent() {
-      const invoiceTable = document.querySelector('.package-list-table');
-      const modal = document.querySelector('.dtr-bs-modal');
+      if (!button) return;
 
-      if (invoiceTable && invoiceTable.classList.contains('collapsed')) {
-        if (modal) {
-          modal.addEventListener('click', function (event) {
-            if (event.target.parentElement.classList.contains('delete-record')) {
-              const tooltipInstance = bootstrap.Tooltip.getInstance(event.target.parentElement);
-              if (tooltipInstance) {
-                tooltipInstance.dispose();
-              }
-              deleteRecord();
-              const closeButton = modal.querySelector('.btn-close');
-              if (closeButton) closeButton.click(); // Simulates a click on the close button
-            }
+      const id = button.dataset.id;
+      const row = button.closest('tr');
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: 'This credit package will be deactivated and no longer available for purchase.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, deactivate it',
+        cancelButtonText: 'Cancel',
+        customClass: {
+          confirmButton: 'btn btn-danger me-3',
+          cancelButton: 'btn btn-label-secondary'
+        },
+        buttonsStyling: false
+      }).then(async result => {
+        if (!result.isConfirmed) return;
+
+        try {
+          Swal.fire({
+            title: 'Processing...',
+            text: 'Please wait while we deactivate the package.',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => Swal.showLoading()
+          });
+
+          const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+          const response = await fetch(window.appUrls.deactivePackage, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+              RequestVerificationToken: token
+            },
+            body: new URLSearchParams({ id })
+          });
+
+          const data = await response.json().catch(() => ({
+            success: false,
+            message: 'Invalid server response. Please try again.'
+          }));
+
+          if (!response.ok) {
+            throw new Error(data.message || 'Failed to deactivate package.');
+          }
+
+          updatePackageRow(row, false);
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Deactivated!',
+            text: data.message,
+            customClass: {
+              confirmButton: 'btn btn-success'
+            },
+            buttonsStyling: false
+          });
+        } catch (error) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: error.message || 'Something went wrong.',
+            customClass: {
+              confirmButton: 'btn btn-primary'
+            },
+            buttonsStyling: false
           });
         }
-      } else {
-        const tableBody = invoiceTable?.querySelector('tbody');
-        if (tableBody) {
-          tableBody.addEventListener('click', function (event) {
-            if (event.target.parentElement.classList.contains('delete-record')) {
-              const tooltipInstance = bootstrap.Tooltip.getInstance(event.target.parentElement);
-              if (tooltipInstance) {
-                tooltipInstance.dispose();
-              }
-              deleteRecord(event);
-            }
-          });
-        }
-      }
+      });
     }
 
-    // Initial event binding
-    bindDeleteEvent();
+    function reactivateRecord(event) {
+      const button = event.target.closest('.reactivate-record');
 
-    // Re-bind events when modal is shown or hidden
-    document.addEventListener('show.bs.modal', function (event) {
-      if (event.target.classList.contains('dtr-bs-modal')) {
-        bindDeleteEvent();
-      }
-    });
+      if (!button) return;
 
-    document.addEventListener('hide.bs.modal', function (event) {
-      if (event.target.classList.contains('dtr-bs-modal')) {
-        bindDeleteEvent();
+      const id = button.dataset.id;
+      const row = button.closest('tr');
+
+      Swal.fire({
+        title: 'Reactivate package?',
+        text: 'This package will become available for purchase again.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, reactivate it',
+        cancelButtonText: 'Cancel',
+        customClass: {
+          confirmButton: 'btn btn-success me-3',
+          cancelButton: 'btn btn-label-secondary'
+        },
+        buttonsStyling: false
+      }).then(async result => {
+        if (!result.isConfirmed) return;
+
+        try {
+          Swal.fire({
+            title: 'Processing...',
+            text: 'Please wait while we reactivate the package.',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => Swal.showLoading()
+          });
+
+          const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+          const response = await fetch(window.appUrls.reactivatePackage, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+              RequestVerificationToken: token
+            },
+            body: new URLSearchParams({ id })
+          });
+
+          const data = await response.json().catch(() => ({
+            success: false,
+            message: 'Invalid server response. Please try again.'
+          }));
+
+          if (!response.ok) {
+            throw new Error(data.message || 'Failed to reactivate package.');
+          }
+
+          updatePackageRow(row, true);
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Reactivated!',
+            text: data.message,
+            customClass: {
+              confirmButton: 'btn btn-success'
+            },
+            buttonsStyling: false
+          });
+        } catch (error) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            text: error.message || 'Something went wrong.',
+            customClass: {
+              confirmButton: 'btn btn-primary'
+            },
+            buttonsStyling: false
+          });
+        }
+      });
+    }
+
+    // Event delegation
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.deactivate-record')) {
+        deleteRecord(event);
+      } else if (event.target.closest('.reactivate-record')) {
+        reactivateRecord(event);
       }
     });
 
     // Initialize tooltips on each table draw
-    dt_invoice.on('draw', function () {
+    dt_package.on('draw', function () {
       const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
       tooltipTriggerList.forEach(tooltipTriggerEl => {
         new bootstrap.Tooltip(tooltipTriggerEl, {

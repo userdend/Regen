@@ -17,15 +17,16 @@ public class PackageController(
     {
         return View();
     }
+
     public async Task<IActionResult> List()
     {
         var packages = await db.CreditPackages
-            .Where(p => p.IsActive)
             .OrderBy(p => p.Amount)
             .ToListAsync();
 
         return View(packages);
     }
+
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -49,6 +50,7 @@ public class PackageController(
 
         return View(model);
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Update(EditCreditPackageViewModel model)
@@ -88,6 +90,7 @@ public class PackageController(
 
         return RedirectToAction("List");
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Store(CreateCreditPackageViewModel model)
@@ -125,5 +128,103 @@ public class PackageController(
         await db.SaveChangesAsync();
 
         return RedirectToAction("List");
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Deactivate(int id)
+    {
+        try
+        {
+            var package = await db.CreditPackages.FindAsync(id);
+
+            if (package == null)
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "Credit package not found."
+                });
+            }
+
+            if (!package.IsActive)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Credit package is already inactive."
+                });
+            }
+
+            package.IsActive = false;
+            package.UpdatedAt = DateTime.UtcNow;
+
+            await db.SaveChangesAsync();
+
+            return Ok(new
+            {
+                success = true,
+                message = "Credit package deactivated successfully."
+            });
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to deactivate credit package {PackageId}", id);
+
+            return StatusCode(500, new
+            {
+                success = false,
+                message = "Something went wrong while deactivating the credit package.",
+            });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reactivate(int id)
+    {
+        try
+        {
+            var package = await db.CreditPackages.FindAsync(id);
+
+            if (package == null)
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = "Credit package not found."
+                });
+            }
+
+            if (package.IsActive)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Credit package is already active."
+                });
+            }
+
+            package.IsActive = true;
+            package.UpdatedAt = DateTime.UtcNow;
+
+            await db.SaveChangesAsync();
+
+            return Ok(new
+            {
+                success = true,
+                message = "Credit package reactivated successfully."
+            });
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to reactivate credit package {PackageId}", id);
+
+            return StatusCode(500, new
+            {
+                success = false,
+                message = "An unexpected error occurred while reactivating the package."
+            });
+        }
     }
 }
