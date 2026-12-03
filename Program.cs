@@ -248,17 +248,18 @@ services.Configure<RazorViewEngineOptions>(options =>
 
 var app = builder.Build();
 
-// HTTP request pipeline
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    app.UseHsts();
-}
-
 app.UseHttpsRedirection();
 app.UseSerilogRequestLogging();
 app.UseStaticFiles();
 app.UseRouting();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}
+
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
 app.UseAuthorization();
 
 app.MapHealthChecks("/health/live", new HealthCheckOptions
