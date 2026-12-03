@@ -1,0 +1,406 @@
+@{
+    ViewData["Title"] = "Help Center";
+}
+
+@section PageStyles {
+    <link rel="stylesheet" href="~/vendor/css/pages/page-faq.css" />
+}
+@* ************** Content ************** *@
+<div class="row mt-6">
+    <!-- Navigation -->
+    <div class="col-lg-3 col-md-4 col-12 mb-md-0 mb-4">
+        <div class="d-flex justify-content-between flex-column nav-align-left mb-2 mb-md-0">
+            <ul class="nav nav-pills flex-column flex-nowrap">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#payment">
+                        <i class="menu-icon icon-base ri ri-question-line"></i>
+                        <span class="align-middle">No Response Recorded</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#delivery">
+                        <i class="menu-icon icon-base ri ri-close-circle-line"></i>
+                        <span class="align-middle">Entry Failed</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- /Navigation -->
+
+    <!-- FAQ's -->
+    <div class="col-lg-9 col-md-8 col-12">
+        <div class="tab-content p-0">
+            <div class="tab-pane fade show active" id="payment" role="tabpanel">
+                <div class="d-flex mb-4 gap-4">
+                    <div class="avatar avatar-md">
+                        <div class="avatar-initial bg-label-primary rounded">
+                            <i class="icon-base ri ri-question-line icon-28px"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">
+                            <span class="align-middle">No Response Recorded</span>
+                        </h5>
+                        <span>Get help with response</span>
+                    </div>
+                </div>
+                <div id="accordionPayment" class="accordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    aria-expanded="false" data-bs-target="#accordionPayment-1"
+                                    aria-controls="accordionPayment-1">The tool will not work with the
+                                following settings.</button>
+                            </h2>
+
+                            <div id="accordionPayment-1" class="accordion-collapse collapse">
+                                <div class="accordion-body">
+                                    <div class="text-center">
+                                        <img class="img-fluid rounded" src="~/img/pages/not-setting-1.png"
+                                             alt="Card image cap" />
+                                        <div class="divider divider-dashed">
+                                            <div class="divider-text">AND</div>
+                                        </div>
+                                        <img class="img-fluid rounded" src="~/img/pages/not-setting-2.png"
+                                             alt="Card image cap" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#accordionPayment-2" aria-controls="accordionPayment-2">Follow these
+                                    settings.</button>
+                                </h2>
+                                <div id="accordionPayment-2" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        <div class="text-center">
+                                            <img class="img-fluid rounded" src="~/img/pages/setting-1.png"
+                                                 alt="Card image cap" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#accordionPayment-3" aria-controls="accordionPayment-3">Language-based
+                                        form redirection
+                                        is not supported.</button>
+                                    </h2>
+                                    <div id="accordionPayment-3" class="accordion-collapse collapse">
+                                        <div class="accordion-body">
+                                            <div class="text-center">
+                                                <img class="img-fluid rounded" src="~/img/pages/not-setting-3.png"
+                                                     alt="Card image cap" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="delivery" role="tabpanel">
+                            <div class="d-flex mb-4 gap-4 align-items-center">
+                                <div class="avatar avatar-md">
+                                    <span class="avatar-initial bg-label-primary rounded">
+                                        <i class="icon-base ri ri-close-circle-line icon-24px"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1">
+                                        <span class="align-middle">Entry Failed</span>
+                                    </h5>
+                                    <span>Get help with entry</span>
+                                </div>
+                            </div>
+                            <div id="accordionDelivery" class="accordion">
+                                <div class="accordion-item active">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                aria-expanded="true" data-bs-target="#accordionDelivery-1"
+                                                aria-controls="accordionDelivery-1">What happens to my data if an
+                                            entry fails?</button>
+                                        </h2>
+
+                                        <div id="accordionDelivery-1" class="accordion-collapse collapse show">
+                                            <div class="accordion-body">Don't worry! Your data remains safely stored in our database.
+                                                You can retry
+                                                failed entries or generate a new batch using your saved configuration.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                        data-bs-target="#accordionDelivery-2" aria-controls="accordionDelivery-2">Will my
+                                                    credits be refunded
+                                                    for failed entries?</button>
+                                                </h2>
+                                                <div id="accordionDelivery-2" class="accordion-collapse collapse">
+                                                    <div class="accordion-body">Yes! Once all entries in a batch have been processed, credits
+                                                        used for failed
+                                                        entries will be automatically refunded to your account. You'll receive 1 credit for each
+                                                        failed entry.
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                            data-bs-target="#accordionDelivery-4" aria-controls="accordionDelivery-4">Why do entries
+                                                        fail?</button>
+                                                    </h2>
+                                                    <div id="accordionDelivery-4" class="accordion-collapse collapse">
+                                                        <div class="accordion-body">
+                                                            Entries may fail for several reasons, including:
+                                                            <ul>
+                                                                <li>Google rate limits: Too many submissions within a short period.</li>
+                                                                <li>Form restrictions: Your form may require authentication or have settings that
+                                                                    prevent submissions.
+                                                                </li>
+                                                                <li>Form changes: Questions or fields may have been modified or removed.</li>
+                                                                <li>Temporary connection issues: Network interruptions or unexpected server errors.
+                                                                </li>
+                                                            </ul>
+                                                            If an entry fails, check your form settings and try again.
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="cancellation" role="tabpanel">
+                                            <div class="d-flex mb-4 gap-4 align-items-center">
+                                                <div class="avatar avatar-md">
+                                                    <span class="avatar-initial bg-label-primary rounded">
+                                                        <i class="icon-base ri ri-refresh-line icon-24px"></i>
+                                                    </span>
+                                                </div>
+                                                <div>
+                                                    <h5 class="mb-1"><span class="align-middle">Cancellation & Return</span></h5>
+                                                    <span>Lorem ipsum, dolor sit amet.</span>
+                                                </div>
+                                            </div>
+                                            <div id="accordionCancellation" class="accordion">
+                                                <div class="accordion-item active">
+                                                    <h2 class="accordion-header">
+                                                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                                aria-expanded="true" data-bs-target="#accordionCancellation-1"
+                                                                aria-controls="accordionCancellation-1">Can I cancel my
+                                                            order?</button>
+                                                        </h2>
+
+                                                        <div id="accordionCancellation-1" class="accordion-collapse collapse show">
+                                                            <div class="accordion-body">
+                                                                <p>Scheduled delivery orders can be cancelled 72 hours prior to your selected delivery
+                                                                    date for full
+                                                                    refund.</p>
+                                                                    <p class="mb-0">Parcel delivery orders cannot be cancelled, however a free return label
+                                                                        can be provided
+                                                                        upon request.</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="accordion-item">
+                                                                <h2 class="accordion-header">
+                                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                                            data-bs-target="#accordionCancellation-2" aria-controls="accordionCancellation-2">Can I
+                                                                        return my
+                                                                        product?</button>
+                                                                    </h2>
+                                                                    <div id="accordionCancellation-2" class="accordion-collapse collapse">
+                                                                        <div class="accordion-body">
+                                                                            You can return your product within 15 days of delivery, by contacting our
+                                                                            <a href="javascript:void(0);">support team</a>, All merchandise returned must be in the
+                                                                            original
+                                                                            packaging with all original items.
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="accordion-item">
+                                                                    <h2 class="accordion-header">
+                                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                                                aria-controls="accordionCancellation-3" data-bs-target="#accordionCancellation-3">Where
+                                                                            can I view
+                                                                            status of return?</button>
+                                                                        </h2>
+                                                                        <div id="accordionCancellation-3" class="accordion-collapse collapse">
+                                                                            <div class="accordion-body">
+                                                                                <p>Locate the item from Your <a href="javascript:void(0);">Orders</a></p>
+                                                                                <p class="mb-0">Select <span class="fw-medium">Return/Refund</span> status</p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane fade" id="orders" role="tabpanel">
+                                                                <div class="d-flex mb-4 gap-4 align-items-center">
+                                                                    <div class="avatar avatar-md">
+                                                                        <span class="avatar-initial bg-label-primary rounded">
+                                                                            <i class="icon-base ri ri-inbox-archive-line icon-24px"></i>
+                                                                        </span>
+                                                                    </div>
+                                                                    <div>
+                                                                        <h5 class="mb-1">
+                                                                            <span class="align-middle">My Orders</span>
+                                                                        </h5>
+                                                                        <span>Lorem ipsum, dolor sit amet.</span>
+                                                                    </div>
+                                                                </div>
+                                                                <div id="accordionOrders" class="accordion">
+                                                                    <div class="accordion-item active">
+                                                                        <h2 class="accordion-header">
+                                                                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                                                    aria-expanded="true" data-bs-target="#accordionOrders-1"
+                                                                                    aria-controls="accordionOrders-1">Has my order been
+                                                                                successful?</button>
+                                                                            </h2>
+
+                                                                            <div id="accordionOrders-1" class="accordion-collapse collapse show">
+                                                                                <div class="accordion-body">
+                                                                                    <p>All successful order transactions will receive an order confirmation email once the
+                                                                                        order has been
+                                                                                        processed. If you have not received your order confirmation email within 24 hours,
+                                                                                        check your junk
+                                                                                        email or spam folder.</p>
+                                                                                        <p class="mb-0">Alternatively, log in to your account to check your order summary. If
+                                                                                            you do not have a
+                                                                                            account, you can contact our Customer Care Team on <span
+                                                                                            class="fw-medium">1-000-000-000</span>.</p>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                <div class="accordion-item">
+                                                                                    <h2 class="accordion-header">
+                                                                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                                                                data-bs-target="#accordionOrders-2" aria-controls="accordionOrders-2">My Promotion Code
+                                                                                            is not working,
+                                                                                            what can I do?</button>
+                                                                                        </h2>
+                                                                                        <div id="accordionOrders-2" class="accordion-collapse collapse">
+                                                                                            <div class="accordion-body">If you are having issues with a promotion code, please contact
+                                                                                                us at <span class="fw-medium">1 000 000 000</span> for assistance.</div>
+                                                                                            </div>
+                                                                                        </div>
+
+                                                                                        <div class="accordion-item">
+                                                                                            <h2 class="accordion-header">
+                                                                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                                                                        data-bs-target="#accordionOrders-3" aria-controls="accordionOrders-3">How do I track my
+                                                                                                    Orders?</button>
+                                                                                                </h2>
+                                                                                                <div id="accordionOrders-3" class="accordion-collapse collapse">
+                                                                                                    <div class="accordion-body">
+                                                                                                        <p>
+                                                                                                            If you have an account just sign into your account from
+                                                                                                            <a href="javascript:void(0);">here</a> and select <span class="fw-medium">“My
+                                                                                                            Orders”</span>.
+                                                                                                        </p>
+                                                                                                        <p class="mb-0">
+                                                                                                            If you have a a guest account track your order from
+                                                                                                            <a href="javascript:void(0);">here</a> using the order number and the email address.
+                                                                                                        </p>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <div class="tab-pane fade" id="product" role="tabpanel">
+                                                                                        <div class="d-flex mb-4 gap-4 align-items-center">
+                                                                                            <div class="avatar avatar-md">
+                                                                                                <span class="avatar-initial bg-label-primary rounded">
+                                                                                                    <i class="icon-base ri ri-settings-4-line icon-24px"></i>
+                                                                                                </span>
+                                                                                            </div>
+                                                                                            <div>
+                                                                                                <h5 class="mb-1">
+                                                                                                    <span class="align-middle">Product & Services</span>
+                                                                                                </h5>
+                                                                                                <span>Lorem ipsum, dolor sit amet.</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div id="accordionProduct" class="accordion">
+                                                                                            <div class="accordion-item active">
+                                                                                                <h2 class="accordion-header">
+                                                                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                                                                            aria-expanded="true" data-bs-target="#accordionProduct-1"
+                                                                                                            aria-controls="accordionProduct-1">Will I be notified once my order
+                                                                                                        has shipped?</button>
+                                                                                                    </h2>
+
+                                                                                                    <div id="accordionProduct-1" class="accordion-collapse collapse show">
+                                                                                                        <div class="accordion-body">Yes, We will send you an email once your order has been shipped.
+                                                                                                            This email
+                                                                                                            will contain tracking and order information.</div>
+                                                                                                        </div>
+                                                                                                    </div>
+
+                                                                                                    <div class="accordion-item">
+                                                                                                        <h2 class="accordion-header">
+                                                                                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                                                                                    data-bs-target="#accordionProduct-2" aria-controls="accordionProduct-2">Where can I find
+                                                                                                                warranty
+                                                                                                                information?</button>
+                                                                                                            </h2>
+                                                                                                            <div id="accordionProduct-2" class="accordion-collapse collapse">
+                                                                                                                <div class="accordion-body">We are committed to quality products. For information on
+                                                                                                                    warranty period and
+                                                                                                                    warranty services, visit our Warranty section <a href="javascript:void(0);">here</a>.
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                        <div class="accordion-item">
+                                                                                                            <h2 class="accordion-header">
+                                                                                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                                                                                        data-bs-target="#accordionProduct-3" aria-controls="accordionProduct-3">How can I
+                                                                                                                    purchase additional
+                                                                                                                    warranty coverage?</button>
+                                                                                                                </h2>
+                                                                                                                <div id="accordionProduct-3" class="accordion-collapse collapse">
+                                                                                                                    <div class="accordion-body">For the peace of your mind, we offer extended warranty plans
+                                                                                                                        that add
+                                                                                                                        additional year(s) of protection to the standard manufacturer’s warranty provided by us.
+                                                                                                                        To purchase or
+                                                                                                                        find out more about the extended warranty program, visit Extended Warranty section <a
+                                                                                                                        href="javascript:void(0);">here</a>.</div>
+                                                                                                                    </div>
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <!-- /FAQ's -->
+                                                                                            </div>
+
+                                                                                            <!-- Contact -->
+                                                                                            <div class="row my-6">
+                                                                                                <div class="col-12 text-center my-6">
+                                                                                                    <div class="badge bg-label-primary rounded-pill">Question?</div>
+                                                                                                    <h4 class="my-2">You still have a question?</h4>
+                                                                                                    <p class="mb-0">If you can't find question in our FAQ, you can contact us. We'll answer you shortly!</p>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="row justify-content-center gap-sm-0 gap-6">
+                                                                                                <div class="col-sm-12">
+                                                                                                    <div class="py-6 rounded bg-faq-section d-flex align-items-center flex-column">
+                                                                                                        <div class="avatar avatar-md">
+                                                                                                            <span class="avatar-initial bg-label-primary rounded">
+                                                                                                                <i class="icon-base ri ri-mail-line icon-30px"></i>
+                                                                                                            </span>
+                                                                                                        </div>
+                                                                                                        <h5 class="mt-4 mb-1"><a class="text-heading"
+                                                                                                                                     href="mailto:boydbayndend99@gmail.com">boydbayndend99@gmail.com</a>
+                                                                                                        </h5>
+                                                                                                        <p class="mb-1">Best way to get a quick answer</p>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+<!-- /Contact -->

@@ -1,11 +1,11 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
-using Regen.Models;
+// using System.Diagnostics;
+// using Microsoft.AspNetCore.Mvc;
+// using Regen.Models;
 
-namespace Regen.Controllers;
+// namespace Regen.Controllers;
 
-public class AccessController : Controller
-{
-    // public IActionResult Permission() => View();
-    // public IActionResult Roles() => View();
-}
+// public class AccessController : Controller
+// {
+//     public IActionResult Permission() => View();
+//     public IActionResult Roles() => View();
+// }

@@ -1,10 +1,10 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
-using Regen.Models;
+// using System.Diagnostics;
+// using Microsoft.AspNetCore.Mvc;
+// using Regen.Models;
 
-namespace Regen.Controllers;
+// namespace Regen.Controllers;
 
-public class ModalsController : Controller
-{
-  // public IActionResult Examples() => View();
-}
+// public class ModalsController : Controller
+// {
+//   public IActionResult Examples() => View();
+// }

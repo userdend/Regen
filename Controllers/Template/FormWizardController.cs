@@ -1,11 +1,11 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
-using Regen.Models;
+// using System.Diagnostics;
+// using Microsoft.AspNetCore.Mvc;
+// using Regen.Models;
 
-namespace Regen.Controllers;
+// namespace Regen.Controllers;
 
-public class FormWizardController : Controller
-{
-    // public IActionResult Icons() => View();
-    // public IActionResult Numbered() => View();
-}
+// public class FormWizardController : Controller
+// {
+//     public IActionResult Icons() => View();
+//     public IActionResult Numbered() => View();
+// }

@@ -54,7 +54,7 @@
       @if (User.IsInRole("User"))
       {
         <li class='menu-item@(currentPage == "/" ? " active" : "")'>
-          <a asp-controller="Dashboards" asp-action="Index" class="menu-link">
+          <a asp-controller="Dashboard" asp-action="Index" class="menu-link">
             <i class="menu-icon icon-base ri ri-home-smile-line"></i>
             <div data-i18n="Dashboard">Dashboard</div>
           </a>
@@ -71,8 +71,8 @@
         </li>
       }
 
-      <li class='menu-item@(currentPage == "/Home/Generator" ? " active" : "")'>
-        <a asp-controller="Home" asp-action="Generator" class="menu-link">
+      <li class='menu-item@(currentPage == "/Generator" ? " active" : "")'>
+        <a asp-controller="Generator" asp-action="Index" class="menu-link">
           <svg class="me-2" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 48 48">
             <path d="M0 0h48v48H0z" fill="none" />
             <circle cx="24" cy="24" r="21.5" fill="none" stroke="currentColor" stroke-linecap="round"
@@ -99,18 +99,47 @@
         </a>
       </li>
 
-      <li class='menu-item@(currentPage == "/Home/Pricing" ? " active" : "")'>
-        <a asp-controller="Home" asp-action="Pricing" class="menu-link">
+      <li class='menu-item@(currentPage == "/Pricing" ? " active" : "")'>
+        <a asp-controller="Pricing" asp-action="Index" class="menu-link">
           <i class="menu-icon icon-base ri ri-money-dollar-circle-line"></i>
           <div data-i18n="Pricing">Pricing</div>
         </a>
       </li>
 
-      <li class='menu-item@(currentPage == "/Pages/FAQ" ? " active" : "")'>
-        <a asp-controller="Pages" asp-action="FAQ" class="menu-link">
+      <li class='menu-item@(currentPage == "/HelpCenter" ? " active" : "")'>
+        <a asp-controller="HelpCenter" asp-action="Index" class="menu-link">
           <i class="menu-icon icon-base ri ri-question-line"></i>
           <div data-i18n="Help Center">Help Center</div>
         </a>
+      </li>
+
+      <!-- Apps -->
+      <li
+        class='menu-item@((currentPage.StartsWith("/Manage") || currentPage.StartsWith("/Package")) ? " active" : "")'>
+        <a href="javascript:void(0)" class="menu-link menu-toggle">
+          <i class="menu-icon icon-base ri ri-settings-3-line"></i>
+          <div data-i18n="Manage">Manage</div>
+        </a>
+        <ul class="menu-sub">
+          <li class='menu-item@(currentPage.StartsWith("/Package") ? " active" : "")'>
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon icon-base ri ri-archive-2-line"></i>
+              <div data-i18n="Package">Package</div>
+            </a>
+            <ul class="menu-sub">
+              <li class='menu-item@(currentPage == "/Package" ? " active" : "")'>
+                <a asp-controller="Package" asp-action="Index" class="menu-link">
+                  <div data-i18n="List">List</div>
+                </a>
+              </li>
+              <li class='menu-item@(currentPage == "/Package/Add" ? " active" : "")'>
+                <a asp-controller="Package" asp-action="Add" class="menu-link">
+                  <div data-i18n="Add">Add</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
       </li>
 
       <!-- Layouts -->
@@ -154,35 +183,6 @@
           </li>
         </ul>
       </li> *@
-
-      <!-- Apps -->
-      <li
-        class='menu-item@((currentPage.StartsWith("/Manage") || currentPage.StartsWith("/Package")) ? " active" : "")'>
-        <a href="javascript:void(0)" class="menu-link menu-toggle">
-          <i class="menu-icon icon-base ri ri-settings-3-line"></i>
-          <div data-i18n="Manage">Manage</div>
-        </a>
-        <ul class="menu-sub">
-          <li class='menu-item@(currentPage.StartsWith("/Package") ? " active" : "")'>
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-              <i class="menu-icon icon-base ri ri-archive-2-line"></i>
-              <div data-i18n="Package">Package</div>
-            </a>
-            <ul class="menu-sub">
-              <li class='menu-item@(currentPage == "/Package/List" ? " active" : "")'>
-                <a asp-controller="Package" asp-action="List" class="menu-link">
-                  <div data-i18n="List">List</div>
-                </a>
-              </li>
-              <li class='menu-item@(currentPage == "/Package/Add" ? " active" : "")'>
-                <a asp-controller="Package" asp-action="Add" class="menu-link">
-                  <div data-i18n="Add">Add</div>
-                </a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </li>
 
       <!-- Apps -->
       @* <li

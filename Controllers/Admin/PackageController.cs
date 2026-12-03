@@ -10,21 +10,21 @@ namespace Regen.Controllers.Admin;
 [Authorize(Roles = "Admin")]
 public class PackageController(
     RegenContext db,
-    ILogger<GoogleFormController> logger
+    ILogger<GeneratorController> logger
 ) : Controller
 {
-    public IActionResult Add()
-    {
-        return View();
-    }
-
-    public async Task<IActionResult> List()
+    public async Task<IActionResult> Index()
     {
         var packages = await db.CreditPackages
             .OrderBy(p => p.Amount)
             .ToListAsync();
 
         return View(packages);
+    }
+
+    public IActionResult Add()
+    {
+        return View();
     }
 
     [HttpGet]

@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Regen.Models;
@@ -9,18 +8,43 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using System.ClientModel;
+using Regen.Models.ViewModels;
 
 namespace Regen.Controllers;
 
 [Authorize]
-public class GoogleFormController(
+public class GeneratorController(
     OpenAIService openAIService,
     RegenContext db,
     GoogleFormService googleFormService,
     IHttpClientFactory httpClientFactory,
-    ILogger<GoogleFormController> logger
-) : ControllerBase
+    ILogger<GeneratorController> logger
+) : Controller
 {
+    public async Task<IActionResult> Index()
+    {
+        var userId = Guid.Parse(
+        User.FindFirstValue("RegenUserId")!
+    );
+
+        var configurations = await db.SavedConfigurations
+            .AsNoTracking()
+            .Where(c => c.UserId == userId)
+            .OrderByDescending(c => c.CreatedAt)
+            .Select(c => new SavedConfigurationViewModel
+            {
+                Id = c.Id,
+                Name = c.Name,
+                Url = c.Url,
+                IntervalMilliseconds = c.IntervalMilliseconds,
+                CreatedAt = c.CreatedAt,
+                UpdatedAt = c.UpdatedAt
+            })
+            .ToListAsync();
+
+        return View(configurations);
+    }
+
     [HttpPost]
     public async Task<IActionResult> GetGoogleFormContent([FromBody] JsonElement request)
     {
@@ -36,7 +60,7 @@ public class GoogleFormController(
 
         try
         {
-            var client = httpClientFactory.CreateClient("GoogleForm");
+            var client = httpClientFactory.CreateClient("Generator");
             var html = await client.GetStringAsync(url);
             var json = googleFormService.HtmlToJson(html);
 
