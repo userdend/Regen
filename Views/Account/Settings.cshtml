@@ -38,7 +38,7 @@
             <div class="card">
                 <h5 class="card-header">Delete Account</h5>
                 <div class="card-body">
-                    <form asp-controller="Pages" asp-action="DeleteAccount" method="post" id="formAccountDeactivation"
+                    <form asp-controller="Account" asp-action="DeleteAccount" method="post" id="formAccountDeactivation"
                           onsubmit="return false">
                         @Html.AntiForgeryToken()
                         <div class="form-check mb-6 ms-3">

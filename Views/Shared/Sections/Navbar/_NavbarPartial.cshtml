@@ -318,7 +318,14 @@
                     <span>Guest</span>
                   }
                 </h6>
-                <small class="text-body-secondary">Admin</small>
+                @if (User.IsInRole("Admin"))
+                {
+                  <small class="text-body-secondary">Admin</small>
+                }
+                else
+                {
+                  <small class="text-body-secondary">User</small>
+                }
               </div>
             </div>
           </a>

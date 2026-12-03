@@ -12,7 +12,7 @@ public class AuthController : Controller
   {
     if (User.Identity?.IsAuthenticated == true)
     {
-      return RedirectToAction("Generator", "Index");
+      return RedirectToAction("Index", "Generator");
     }
 
     return View();
@@ -24,7 +24,7 @@ public class AuthController : Controller
   {
     var properties = new AuthenticationProperties
     {
-      RedirectUri = Url.Action("Generator", "Index")
+      RedirectUri = Url.Action("Index", "Generator")
     };
 
     return Challenge(
