@@ -1,0 +1,7 @@
+http://localhost {
+    reverse_proxy web:80
+}
+
+http://regen.localhost {
+    reverse_proxy web:80
+}

@@ -10,7 +10,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Regen.Controllers;
 
-public class PricingController(RegenContext db, GeoLocationService geoLocationService) : Controller
+public class PricingController(RegenContext db, GeoLocationService geoLocationService,
+    ILogger<GeneratorController> logger) : Controller
 {
     [AllowAnonymous]
     public async Task<IActionResult> Index()
@@ -24,7 +25,16 @@ public class PricingController(RegenContext db, GeoLocationService geoLocationSe
             : null;
 
         // Determine pricing
-        var currency = countryCode == "MY" ? "MYR" : "USD";
+        var currency = countryCode == "MY" || countryCode == null
+            ? "MYR"
+            : "USD";
+
+        logger.LogInformation(
+            "User IP: {IP}, Country: {Country}, Currency: {Currency}",
+            userIp,
+            countryCode,
+            currency
+        );
 
         var packages = await db.CreditPackages
             .Where(p => p.Currency == currency)

@@ -1,9 +1,21 @@
 services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - '8000:80'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - web
+
   web:
     image: mcr.microsoft.com/dotnet/sdk:10.0
     working_dir: /Regen
-    ports:
-      - '5050:80'
+    expose:
+      - '80'
     environment:
       ConnectionStrings__RegenContext: 'Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}'
       ASPNETCORE_ENVIRONMENT: Development
@@ -85,3 +97,5 @@ volumes:
   regen-data:
   seq-data:
   uptime-kuma-data:
+  caddy-data:
+  caddy-config:

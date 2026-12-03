@@ -303,6 +303,6 @@ app.MapHealthChecks("/health/workers", new HealthCheckOptions
 // MVC routes
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Dashboards}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
