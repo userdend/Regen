@@ -14,6 +14,7 @@ using System.Text;
 using Stripe;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Regen.Infrastructure;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -54,6 +55,8 @@ var connectionString = configuration.GetConnectionString("RegenContext")
 
 services.AddDbContext<RegenContext>(options =>
     options.UseNpgsql(connectionString));
+
+services.AddHttpClient<GeoLocationService>();
 
 services.AddHttpClient("NoRedirect", client =>
         client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0"))
@@ -239,6 +242,16 @@ services
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
     });
 
+services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor |
+        ForwardedHeaders.XForwardedProto;
+
+    // Configure KnownProxies or KnownNetworks
+    // with the actual IP addresses of your trusted proxies.
+});
+
 services.Configure<RazorViewEngineOptions>(options =>
 {
     options.ViewLocationExpanders.Add(
@@ -248,12 +261,17 @@ services.Configure<RazorViewEngineOptions>(options =>
 
 var app = builder.Build();
 
+app.UseForwardedHeaders();
 app.UseHttpsRedirection();
 app.UseSerilogRequestLogging();
 app.UseStaticFiles();
 app.UseRouting();
 
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
 {
     app.UseExceptionHandler("/Error");
     app.UseHsts();
