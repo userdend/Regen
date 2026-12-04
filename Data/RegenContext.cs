@@ -155,57 +155,6 @@ public class RegenContext : DbContext
                 .IsUnique();
 
             entity.HasIndex(x => x.IsActive);
-
-            entity.HasData(
-                new CreditPackage
-                {
-                    Id = 1,
-                    Name = "Starter",
-                    Credits = 30,
-                    Amount = 3.00m,
-                    Currency = "MYR",
-                    StripePriceId = "price_1UeFhQHaga1NVVh0rM4EpQGi",
-                    IsActive = true,
-                    CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc),
-                    UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc)
-                },
-                new CreditPackage
-                {
-                    Id = 2,
-                    Name = "Basic",
-                    Credits = 100,
-                    Amount = 10.00m,
-                    Currency = "MYR",
-                    StripePriceId = "price_1UeFizHaga1NVVh0OhHp23fW",
-                    IsActive = true,
-                    CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc),
-                    UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc)
-                },
-                new CreditPackage
-                {
-                    Id = 3,
-                    Name = "Pro",
-                    Credits = 500,
-                    Amount = 45.00m,
-                    Currency = "MYR",
-                    StripePriceId = "price_1UeFjZHaga1NVVh0uiihyUB4",
-                    IsActive = true,
-                    CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc),
-                    UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc)
-                },
-                new CreditPackage
-                {
-                    Id = 4,
-                    Name = "Premium",
-                    Credits = 1000,
-                    Amount = 80.00m,
-                    Currency = "MYR",
-                    StripePriceId = "price_1UeFk3Haga1NVVh0T0bCVxQC",
-                    IsActive = true,
-                    CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc),
-                    UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, DateTimeKind.Utc)
-                }
-            );
         });
 
         modelBuilder.Entity<Notification>()
