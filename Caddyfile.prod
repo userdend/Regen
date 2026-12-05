@@ -2,7 +2,3 @@ regen.entt.xyz {
     encode zstd gzip
     reverse_proxy web:8080
 }
-
-www.regen.entt.xyz {
-    redir https://regen.entt.xyz{uri} permanent
-}
