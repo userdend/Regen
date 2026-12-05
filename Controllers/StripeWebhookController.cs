@@ -18,6 +18,9 @@ public class StripeWebhookController(
     [HttpPost]
     public async Task<IActionResult> Handle()
     {
+        var webhookSecret = _config["Stripe:WebhookSecret"]
+            ?? throw new InvalidOperationException("Stripe webhook secret missing.");
+
         var json = await new StreamReader(
             HttpContext.Request.Body
         ).ReadToEndAsync();

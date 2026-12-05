@@ -41,13 +41,14 @@ var configuration = builder.Configuration;
 var services = builder.Services;
 
 // Configuration and external clients
-var stripeSecretKey = configuration["Stripe:SecretKey"]
-    ?? throw new InvalidOperationException("Stripe secret key missing.");
+var stripeSecretKey = configuration["Stripe:SecretKey"];
+var stripeWebhookSecret = configuration["Stripe:WebhookSecret"];
 
-_ = configuration["Stripe:WebhookSecret"]
-    ?? throw new InvalidOperationException("Stripe webhook secret missing.");
-
-StripeConfiguration.ApiKey = stripeSecretKey;
+// Configure Stripe only when the secret key is available
+if (!string.IsNullOrWhiteSpace(stripeSecretKey))
+{
+    StripeConfiguration.ApiKey = stripeSecretKey;
+}
 
 var connectionString = configuration.GetConnectionString("RegenContext")
     ?? throw new InvalidOperationException(
