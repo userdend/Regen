@@ -1,8 +1,37 @@
-# directories
+# .NET build artifacts
 **/bin/
 **/obj/
 **/out/
+**/TestResults/
 
-# files
+# IDE / editor files
+**/.vs/
+**/.vscode/
+**/.idea/
+
+# Git
+.git/
+.gitignore
+
+# Docker
 Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+**/node_modules/
+
+# Logs
+**/*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
 **/*.md
