@@ -1,8 +1,20 @@
+# Frontend build
+FROM node:24 AS frontend
+WORKDIR /Regen
+
+COPY package*.json ./
+COPY yarn.lock ./
+RUN corepack enable && yarn install --frozen-lockfile
+
+COPY . .
+RUN yarn build:prod
+
 # Build
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY . .
+COPY --from=frontend /Regen/wwwroot ./wwwroot
 
 RUN dotnet restore
 
