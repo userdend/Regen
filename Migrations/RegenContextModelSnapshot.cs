@@ -71,56 +71,6 @@ namespace Regen.Migrations
                         .IsUnique();
 
                     b.ToTable("CreditPackages");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Amount = 3.00m,
-                            CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Credits = 30,
-                            Currency = "MYR",
-                            IsActive = true,
-                            Name = "Starter",
-                            StripePriceId = "price_1UeFhQHaga1NVVh0rM4EpQGi",
-                            UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Amount = 10.00m,
-                            CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Credits = 100,
-                            Currency = "MYR",
-                            IsActive = true,
-                            Name = "Basic",
-                            StripePriceId = "price_1UeFizHaga1NVVh0OhHp23fW",
-                            UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Amount = 45.00m,
-                            CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Credits = 500,
-                            Currency = "MYR",
-                            IsActive = true,
-                            Name = "Pro",
-                            StripePriceId = "price_1UeFjZHaga1NVVh0uiihyUB4",
-                            UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Amount = 80.00m,
-                            CreatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Credits = 1000,
-                            Currency = "MYR",
-                            IsActive = true,
-                            Name = "Premium",
-                            StripePriceId = "price_1UeFk3Haga1NVVh0T0bCVxQC",
-                            UpdatedAt = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Utc)
-                        });
                 });
 
             modelBuilder.Entity("Regen.Models.CreditPurchase", b =>
