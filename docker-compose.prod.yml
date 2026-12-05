@@ -23,8 +23,17 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
-    env_file:
-      - .env.production
+      ConnectionStrings__RegenContext: 'Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}'
+      Authentication__Google__ClientId: ${GOOGLE_CLIENT_ID}
+      Authentication__Google__ClientSecret: ${GOOGLE_CLIENT_SECRET}
+      Admin__GoogleId: ${ADMIN_GOOGLE_ID}
+      OpenAI__ApiKey: ${OPENAI_APIKEY}
+      Security__CreditClaimKey: ${CREDIT_CLAIM_KEY}
+      Stripe__SecretKey: ${STRIPE_SECRET_KEY}
+      Stripe__WebhookSecret: ${WEBHOOK_SECRET_KEY}
+      IpInfo__Token: ${IPINFO_TOKEN}
+    # env_file:
+    #   - .env.production
     depends_on:
       db:
         condition: service_healthy
